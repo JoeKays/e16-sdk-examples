@@ -115,10 +115,16 @@ Beyond the stock API, scripts on this firmware get:
 
   `scripts/demos/midimon.lua` is a MIDI monitor built on this; the Acid
   demo transposes its line to the last note received.
+- **`page.setPageName(n[, name])`** — renames page `n` in the page picker
+  while the script runs, for scripts whose pages change with their
+  settings; without a name, the one from the `--@scene` header comes back.
+  A picker slot shows about 7 characters. `launcher.has("pagenames")` tells
+  whether it's there.
 - **`launcher.*`** — feature detection, so one script runs on the stock E16
   and here: `launcher.version` (`"1.2"`: MIDI in; `"1.1"` added
   `audio.output()` and USB audio), `launcher.has(name)` for `"draw"`,
-  `"ring"`, `"audio"`, `"usbaudio"`, `"midiin"` or `"disk"`. `launcher` itself doesn't exist on stock
+  `"ring"`, `"audio"`, `"usbaudio"`, `"midiin"`,
+  `"pagenames"` or `"disk"`. `launcher` itself doesn't exist on stock
   firmware, so check `launcher ~= nil` first:
 
   ```lua

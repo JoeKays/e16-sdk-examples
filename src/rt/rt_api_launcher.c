@@ -14,7 +14,7 @@
 /* The features this firmware has. An unlisted name is simply not found
  * below, so launcher.has() returns false for it. "disk" depends on the
  * moment: true only while the FAT volume is mounted. */
-static const char *const FEATURES[] = {"draw", "ring", "audio", "usbaudio", "midiin"};
+static const char *const FEATURES[] = {"draw", "ring", "audio", "usbaudio", "midiin", "pagenames"};
 #define NUM_FEATURES (sizeof FEATURES / sizeof FEATURES[0])
 
 static int l_launcher_has(lua_State *L)
