@@ -28,6 +28,8 @@ void port_e16_leds_redraw(void);
  * draws the stock default). Index 1-16. */
 const char *port_e16_label(int index);
 const char *port_e16_title(void);
+/* The page picker's name for page 1-RT_MAX_PAGES. */
+const char *port_e16_page_name(int page);
 
 /* Changes whenever a label or the title changes (to skip redraws). */
 uint32_t port_e16_ui_version(void);
