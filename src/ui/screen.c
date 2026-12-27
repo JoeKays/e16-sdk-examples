@@ -237,7 +237,10 @@ static void draw_running(void)
         int y = 16 + (i / 4) * 12;
         if (g_picker) {
             if (g_scene && i < g_scene->pages) {
-                const char *name = g_scene->page_names[i] ? g_scene->page_names[i] : "";
+                const char *name = port_e16_page_name(i + 1);
+                if (!name) {
+                    name = g_scene->page_names[i] ? g_scene->page_names[i] : "";
+                }
                 bool cur = (i + 1 == page);
                 if (cur) {
                     fill_rect(x0 + 1, y - 1, SLOT_W - 2, 10);

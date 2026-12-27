@@ -10,6 +10,7 @@
 #include "rt_api_ring.h"
 #include "rt_api_audio.h"
 #include "rt_port.h"
+#include "rt_scene.h"
 
 #include "lauxlib.h"
 
@@ -220,6 +221,17 @@ static int l_page_setTitleAlign(lua_State *L)
     return 0;
 }
 
+/* page.setPageName(n, text): what the page picker shows for page n, instead
+ * of the name from the scene's --@scene header; nil goes back to that one.
+ * Long names clip, like the title. */
+static int l_page_setPageName(lua_State *L)
+{
+    lua_Integer n = luaL_checkinteger(L, 1);
+    luaL_argcheck(L, n >= 1 && n <= RT_MAX_PAGES, 1, "page out of range");
+    rt_port_page_name((int)n, lua_isnoneornil(L, 2) ? NULL : luaL_checkstring(L, 2));
+    return 0;
+}
+
 static int l_page_resetTitle(lua_State *L)
 {
     /* The mock's resetTitle is a no-op (it never resets M.title either);
@@ -256,6 +268,8 @@ void rt_api_out_open(lua_State *L)
     lua_setfield(L, -2, "setTitle");
     lua_pushcfunction(L, l_page_setTitleAlign);
     lua_setfield(L, -2, "setTitleAlign");
+    lua_pushcfunction(L, l_page_setPageName);
+    lua_setfield(L, -2, "setPageName");
     lua_pushcfunction(L, l_page_resetTitle);
     lua_setfield(L, -2, "resetTitle");
     lua_setglobal(L, "page");

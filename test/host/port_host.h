@@ -33,6 +33,7 @@ const port_host_ring_t *port_host_rings(void); /* array of 16: index 0 = ring 1 
 const char *port_host_label(int index1based);  /* NULL if unset */
 const char *port_host_title(void);
 char port_host_title_align(void);
+const char *port_host_page_name(int page); /* "" = the scene's own */
 const char *port_host_log(size_t *len);         /* last print()/error text */
 const char *port_host_log_history(size_t *len); /* every line since the reset */
 

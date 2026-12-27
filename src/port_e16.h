@@ -28,6 +28,8 @@ void port_e16_leds_redraw(void);
  * draws the stock default). Index 1-16. */
 const char *port_e16_label(int index);
 const char *port_e16_title(void);
+/* The page picker's name for page 1-16. */
+const char *port_e16_page_name(int page);
 
 /* The script-set title alignment: 'L', 'C', 'R' or 0 = the default (center). */
 char port_e16_title_align(void);

@@ -7,6 +7,7 @@
 #include "noise_lab.h"
 #include "rt_api_ring.h"
 #include "rt_port.h"
+#include "rt_scene.h"
 #include "rt_heap.h"
 #include "log.h"
 #include "mem_layout.h"
@@ -65,6 +66,8 @@ static bool g_label_set[16];
 static char g_title[25]; /* 24 chars + NUL (was 16) */
 static bool g_title_set;
 static char g_title_align; /* 'L', 'C', 'R' or 0 = the default (center) */
+static char g_page_names[RT_MAX_PAGES][12]; /* page.setPageName(); a picker slot fits about 7 */
+static bool g_page_name_set[RT_MAX_PAGES];
 static uint32_t g_ui_version;
 
 void port_e16_init(void)
@@ -301,6 +304,18 @@ void rt_port_title_align(char align)
     }
 }
 
+void rt_port_page_name(int page, const char *text)
+{
+    if (page >= 1 && page <= RT_MAX_PAGES) {
+        set_text(g_page_names[page - 1], sizeof g_page_names[0], &g_page_name_set[page - 1], text);
+    }
+}
+
+const char *port_e16_page_name(int page)
+{
+    return (page >= 1 && page <= RT_MAX_PAGES && g_page_name_set[page - 1]) ? g_page_names[page - 1] : NULL;
+}
+
 const char *port_e16_label(int index)
 {
     return (index >= 1 && index <= 16 && g_label_set[index - 1]) ? g_labels[index - 1] : NULL;
@@ -328,6 +343,9 @@ void port_e16_ui_clear(void)
         rt_port_ring(i, -1, 0);
     }
     rt_port_title(NULL);
+    for (int p = 1; p <= RT_MAX_PAGES; p++) {
+        rt_port_page_name(p, NULL);
+    }
 }
 
 /* --- log and heap --- */

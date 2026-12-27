@@ -2,6 +2,7 @@
 #include "canvas.h"
 #include "rt_port.h"
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -391,6 +392,20 @@ const char *port_host_label(int index1based)
 const char *port_host_title(void)
 {
     return g_title;
+}
+
+static char g_page_names[16][12];
+
+void rt_port_page_name(int page, const char *text)
+{
+    if (page >= 1 && page <= 16) {
+        snprintf(g_page_names[page - 1], sizeof g_page_names[0], "%s", text ? text : "");
+    }
+}
+
+const char *port_host_page_name(int page)
+{
+    return page >= 1 && page <= 16 ? g_page_names[page - 1] : "";
 }
 
 char port_host_title_align(void)

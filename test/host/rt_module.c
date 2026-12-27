@@ -370,6 +370,12 @@ static int l_title(lua_State *L)
     return 1;
 }
 
+static int l_page_name(lua_State *L)
+{
+    lua_pushstring(L, port_host_page_name((int)luaL_checkinteger(L, 1)));
+    return 1;
+}
+
 static int l_title_align(lua_State *L)
 {
     char a = port_host_title_align();
@@ -1211,6 +1217,7 @@ static const luaL_Reg rt_funcs[] = {
     {"labels", l_labels},
     {"title", l_title},
     {"title_align", l_title_align},
+    {"page_name", l_page_name},
     {"rate", l_rate},
     {"clear_sent", l_clear_sent},
     {"now", l_now},
