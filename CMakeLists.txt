@@ -191,6 +191,11 @@ if(E16_HOST)
     target_include_directories(exit_prompt_test PRIVATE src/ui)
     target_compile_options(exit_prompt_test PRIVATE -Wall -Wextra)
 
+    # The encoders' x4 decoding (src/enc_quad.h, used by src/enc_x4.c).
+    add_executable(enc_quad_test test/ui/enc_quad_test.c)
+    target_include_directories(enc_quad_test PRIVATE src)
+    target_compile_options(enc_quad_test PRIVATE -Wall -Wextra)
+
     # The drone app's DSP (apps/drone/core: portable C, no api calls, no
     # libm): bounds and NaN fuzz, pitch, timing; --wav writes the demo.
     add_executable(drone_test test/drone/drone_test.c apps/drone/core/drone.c apps/drone/core/drone_save.c)
@@ -292,7 +297,8 @@ else()
 
     # The launcher's own low-level pieces: the stack canary, newlib's heap
     # hook, the log, the RAM layout's linker-symbol accessors.
-    set(CORE_SOURCES src/stack_guard.c src/sbrk.c src/log.c src/mem_layout.c src/usb_functions.c)
+    # And the encoder driver, in place of the SDK's (src/enc_x4.c).
+    set(CORE_SOURCES src/stack_guard.c src/sbrk.c src/log.c src/mem_layout.c src/usb_functions.c src/enc_x4.c)
 
     # The USB drive, audio input and camera are the SDK's examples
     # (examples/usb_disk, usb_tone, usb_cam), built unchanged except that

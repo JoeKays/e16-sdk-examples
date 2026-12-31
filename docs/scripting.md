@@ -120,11 +120,18 @@ Beyond the stock API, scripts on this firmware get:
   settings; without a name, the one from the `--@scene` header comes back.
   A picker slot shows about 7 characters. `launcher.has("pagenames")` tells
   whether it's there.
+- **`launcher.fineTurns([on])`** counts every contact edge of the encoders
+  while the script runs: `e.increment` is then in half steps, 72 a turn
+  instead of 36, so halve what a step does to keep the same travel. It
+  returns whether it's on, and is off again for the next script. Meant for
+  the smooth encoders; on the detented ones a click is two steps.
+  `launcher.has("fineturns")` tells whether it's there;
+  `scripts/demos/turntest.lua` counts the steps of a turn.
 - **`launcher.*`** — feature detection, so one script runs on the stock E16
   and here: `launcher.version` (`"1.2"`: MIDI in; `"1.1"` added
   `audio.output()` and USB audio), `launcher.has(name)` for `"draw"`,
   `"ring"`, `"audio"`, `"usbaudio"`, `"midiin"`,
-  `"pagenames"` or `"disk"`. `launcher` itself doesn't exist on stock
+  `"pagenames"`, `"fineturns"` or `"disk"`. `launcher` itself doesn't exist on stock
   firmware, so check `launcher ~= nil` first:
 
   ```lua

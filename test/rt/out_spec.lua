@@ -59,6 +59,14 @@ S.check(rt.eval("return launcher.has('disk')") == false, "launcher.has('disk') i
 rt.set_disk(true)
 S.check(rt.eval("return launcher.has('nope')") == false, "launcher.has is false for an unknown name")
 
+S.check(rt.eval("return launcher.has('fineturns')") == true, "launcher.has('fineturns')")
+S.check(rt.eval("return launcher.fineTurns()") == false, "fine turns are off by default")
+S.check(rt.eval("return launcher.fineTurns(true)") == true, "fineTurns(true)")
+S.check(rt.eval("return launcher.fineTurns()") == true, "fineTurns() only asks")
+S.check(rt.eval("return probe(function() launcher.fineTurns(1) end)") == false, "fineTurns rejects a number")
+rt.load_string("t2", "function page.onInit() end")
+S.check(rt.eval("return launcher.fineTurns()") == false, "a new script starts without fine turns")
+
 rt.eval("system.setUpdateRate(3)")
 S.check(rt.rate() == 0, "rate 3 disables updates")
 rt.eval("system.setUpdateRate(20)")

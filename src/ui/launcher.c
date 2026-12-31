@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "enc.h"
+#include "enc_x4.h"
 #include "system.h"
 
 #include "rt.h"
@@ -649,9 +650,13 @@ void launcher_poll(uint32_t now)
     }
     poll_shift(now);
     for (int i = 0; i < ENC_COUNT; i++) {
-        int hw = enc_read(i);
+        /* launcher.fineTurns(true): the script gets fine steps, two to a
+         * normal one; the menus always get normal ones. (Asked per encoder:
+         * a push can start or end the script inside this loop.) */
+        bool fine = g_state == UI_RUNNING && rt_fine_turns();
+        int hw = fine ? enc_read_fine(i) : enc_read(i);
         mirror_turn(i, hw, false); /* the console reports virtual turns itself */
-        int steps = hw + console_virtual_take_steps(i);
+        int steps = hw + console_virtual_take_steps(i) * (fine ? 2 : 1);
         if (steps != 0) {
             on_turn(i, steps);
         }

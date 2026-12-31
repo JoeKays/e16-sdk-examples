@@ -69,6 +69,10 @@ const char *rt_last_error(void);
 /* Physical events. enc 1-16. The runtime maps them through the scene
  * wiring (rt_api_ctl.c) to the ids controller.onEncoder* sees. */
 void rt_turn(int enc, int increment);
+/* True if the script asked for fine steps (launcher.fineTurns): rt_turn()'s
+ * increment is then in half steps, 72 a turn instead of 36. Off after every
+ * load. */
+bool rt_fine_turns(void);
 void rt_press(int enc);
 void rt_release(int enc);            /* held time is measured from rt_press */
 void rt_show_page(int page);         /* 1-based; calls page.onPageChange(prev, page) */

@@ -39,6 +39,16 @@ end
 S.check(custom == 16, "rings: every ring is in custom mode")
 S.check(bright >= 16 and bright < 256, "rings: a comet per ring, not every LED (" .. bright .. " lit)")
 
+-- --- turntest ---
+run("turntest", {1, 2, 3, 4, 17})
+S.check(rt.eval("return launcher.fineTurns()") == true, "turntest: starts with fine turns")
+rt.turn(2, 3); rt.turn(2, -1)
+S.check(rt.labels()[2] == "2", "turntest: counts the steps")
+rt.press(1); rt.release(1)
+S.check(rt.eval("return launcher.fineTurns()") == false, "turntest: encoder 1 switches to normal turns")
+S.check(rt.labels()[2] == "0", "turntest: and starts again at 0")
+S.check(rt.error_count() == 0, "turntest: no runtime errors")
+
 -- --- acid ---
 run("acid", {1, 2, 3, 4, 5, 6, 7, 24}, 4000)
 S.check(rt.error_count() == 0, "acid: no runtime errors")
